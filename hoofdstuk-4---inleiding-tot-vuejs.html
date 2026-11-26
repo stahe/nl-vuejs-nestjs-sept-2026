@@ -1,0 +1,971 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Een client-servervoorbeeld met Vue.js/NestJS">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-vuejs-nestjs-sept-2026/hoofdstuk-4---inleiding-tot-vuejs.html">
+      
+      
+        <link rel="prev" href="hoofdstuk-3---de-nestjs-server-voor-de-applicatie-rdvmedecins.html">
+      
+      
+        <link rel="next" href="hoofdstuk-5---de-vuejs-client-voor-de-applicatie-rdvmedecins.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>5. Hoofdstuk 4 - Inleiding tot [Vue.js] - Een client-servervoorbeeld met Vue.js/NestJS</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Een client-servervoorbeeld met Vue.js/NestJS";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-hoofdstuk-4-inleiding-tot-vuejs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Een client-servervoorbeeld met Vue.js/NestJS" class="md-header__button md-logo" aria-label="Een client-servervoorbeeld met Vue.js/NestJS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Een client-servervoorbeeld met Vue.js/NestJS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. Hoofdstuk 4 - Inleiding tot [Vue.js]
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-vuejs-nestjs-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Een client-servervoorbeeld met Vue.js/NestJS" class="md-nav__button md-logo" aria-label="Een client-servervoorbeeld met Vue.js/NestJS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Een client-servervoorbeeld met Vue.js/NestJS
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-vuejs-nestjs-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-1---de-werkomgeving-inrichten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Hoofdstuk 1 - De werkomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-2---inleiding-tot-nestjs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Hoofdstuk 2 - Inleiding tot [NestJS]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-3---de-nestjs-server-voor-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Hoofdstuk 3 - De [NestJS]-server voor de applicatie [RdvMedecins]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Hoofdstuk 4 - Inleiding tot [Vue.js]
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="hoofdstuk-4---inleiding-tot-vuejs.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Hoofdstuk 4 - Inleiding tot [Vue.js]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-bronnen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Bronnen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-van-angularjs-1x-naar-vuejs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Van AngularJS 1.x naar [Vue.js]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-het-concept-achter-een-vuejs-applicatie-de-single-page-applicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Het concept achter een [Vue.js]-applicatie: de „single-page-applicatie”
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-de-componenten-vue-bestanden-en-composition-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. De componenten: [.vue]-bestanden en [Composition API]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-de-lokale-toestand-refreactive-en-de-props" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. De lokale toestand: [ref]/[reactive] en de props
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-geen-modules-elk-bestand-is-al-zelfstandig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Geen modules: elk bestand is al zelfstandig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-gedeelde-logica-composables-en-provideinject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7. Gedeelde logica: composables en [provide]/[inject]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-communiceren-met-de-server-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8. Communiceren met de server: [fetch]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-voorwaardelijke-weergave-en-lijsten-v-ifv-else-en-v-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9. Voorwaardelijke weergave en lijsten: [v-if]/[v-else] en [v-for]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#510-samenvatting-overzicht-angular-react-vuejs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10. Samenvatting: overzicht [Angular] -&gt; [React] -&gt; [Vue.js]
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-5---de-vuejs-client-voor-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Hoofdstuk 5 - De [Vue.js]-client voor de applicatie [RdvMedecins]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hoofdstuk-6---conclusie-en-vervolgstappen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Hoofdstuk 6 - Conclusie en vervolgstappen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="chapitre-4---introduction-a-vuejs" name="chapitre-4---introduction-a-vuejs" class="odt-bookmark-anchor"></span></p>
+<h1 id="5-hoofdstuk-4-inleiding-tot-vuejs">5. <span style="color: #2e74b5">Hoofdstuk 4 - Inleiding tot [Vue.js]</span></h1>
+<p><span id="sources-3" name="sources-3" class="odt-bookmark-anchor"></span></p>
+<h2 id="51-bronnen">5.1. <span style="color: #2e74b5">Bronnen</span></h2>
+<p>Dit hoofdstuk is gebaseerd op de officiële documentatie van <em>[Vue.js]</em>: vuejs.org, en met name op de gids (vuejs.org/guide/introduction.html).</p>
+<p><span id="dangularjs-1x-a-vuejs" name="dangularjs-1x-a-vuejs" class="odt-bookmark-anchor"></span></p>
+<h2 id="52-van-angularjs-1x-naar-vuejs">5.2. <span style="color: #2e74b5">Van AngularJS 1.x naar [Vue.js]</span></h2>
+<p>Het oorspronkelijke document (2014) gebruikte AngularJS 1.x: een framework (nog zonder TypeScript) dat is opgebouwd rond $scope, controllers, directives (ng-repeat, ng-if…) en een mechanisme voor het detecteren van wijzigingen dat berust op de „digest-lus” ($digest) en het bewaken van variabelen ($watch).</p>
+<p><em>[Vue.js]</em> (gemaakt door Evan You in 2014, na een ervaring bij Google met het werken aan AngularJS) is, net als <em>[Angular]</em>, een volwaardig framework: in tegenstelling tot <em>[React]</em> (een eenvoudige interfacebibliotheek) biedt het een eigen componentensysteem en reactief toestandsbeheer, en, via zijn afzonderlijke officiële pakketten die in dit document niet worden gebruikt, een router (<em>[vue-router]</em>) en een globale toestandsbeheerder (<em>[Pinia]</em>). <em>[Vue.js]</em> beschrijft zichzelf als „progressief”: een kern die zich richt op de weergavelaag (conceptueel vergelijkbaar met de $scope/template van AngularJS 1.x), aangevuld met een eigen componentformaat, de <em>[.vue]</em>-bestanden (zie hieronder). Dit hoofdstuk behandelt deze concepten een voor een, met korte voorbeelden die los staan van de casus; het volgende hoofdstuk onderzoekt de toepassing ervan in de volledige <em>[RdvMedecins]</em>-client, in <em>[Vue.js]</em> 3.</p>
+<p><span id="le-principe-dune-application-vuejs--le--single-page-application-" name="le-principe-dune-application-vuejs--le--single-page-application-" class="odt-bookmark-anchor"></span></p>
+<h2 id="53-het-concept-achter-een-vuejs-applicatie-de-single-page-applicatie">5.3. <span style="color: #2e74b5">Het concept achter een [Vue.js]-applicatie: de „single-page-applicatie”</span></h2>
+<p>Een <em>[Vue.js]</em>-applicatie is, net als een <em>[Angular]</em>- of <em>[React]</em>-applicatie, een single-page-applicatie (SPA): de server levert slechts één HTML-pagina aan de browser, die één JavaScript-bestand bevat met alle logica van de applicatie. Zodra deze pagina is geladen, volgt er nooit meer een volledige paginaherlading: elke interactie van de gebruiker (van view wisselen, een formulier verzenden enzovoort) wordt afgehandeld door de JavaScript-code die al in de browser aanwezig is, die de weergave bijwerkt en op de achtergrond met de server communiceert via asynchrone HTTP-verzoeken (meestal met JSON). Dit was al het principe van het oorspronkelijke document met AngularJS 1.x, evenals van de varianten <em>[Angular]</em> en <em>[React]</em> in deze cursus; het is niet veranderd: alleen het framework dat de weergave verzorgt, verschilt van variant tot variant.</p>
+<p><span id="les-composants--fichiers-vue-et-le-composition-api" name="les-composants--fichiers-vue-et-le-composition-api" class="odt-bookmark-anchor"></span></p>
+<h2 id="54-de-componenten-vue-bestanden-en-composition-api">5.4. <span style="color: #2e74b5">De componenten: [.vue]-bestanden en [Composition API]</span></h2>
+<p>Net als in <em>[Angular]</em> en <em>[React]</em> is een component de basiseenheid van een <em>[Vue.js]</em>-applicatie: het genereert wat op het scherm moet worden weergegeven op basis van zijn huidige toestand en de eigenschappen die het ontvangt. Het verschil zit in de vorm: een <em>[Angular]</em>-component is een gedecoreerde klasse, gekoppeld aan een afzonderlijke (of inline) HTML-template; een <em>[React]</em>-component is een functie die <em>[JSX]</em> retourneert; een <em>[Vue.js]</em>-component is een „single-file” <em>[.vue]</em>-bestand, dat drie afzonderlijke blokken in één bestand combineert: een <em>[&lt;template&gt;]</em> (de HTML, vergelijkbaar met die van <em>[Angular]</em>), een <em>[&lt;script setup&gt;]</em> (de logica, zoals in TypeScript) en, optioneel, een <em>[&lt;style&gt;]</em> (de stijlen die specifiek zijn voor deze component).</p>
+<p>Hier is een heel kleine component, los van de casus, gelijkwaardig aan <em>[CounterComponent]</em> (<em>[Angular]</em>) en <em>[Counter.tsx]</em> (<em>[React]</em>), die al eerder in deze cursus zijn gepresenteerd:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c">&lt;!--</span><span class="w"> </span><span class="nx">Counter</span><span class="p">.</span><span class="nx">vue</span><span class="w"> </span><span class="o">--&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="o">&lt;</span><span class="nx">script</span><span class="w"> </span><span class="nx">setup</span><span class="w"> </span><span class="nx">lang</span><span class="o">=</span><span class="s2">"ts"</span><span class="o">&gt;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ref</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'vue'</span><span class="p">;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="kd">const</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ref</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="kd">function</span><span class="w"> </span><span class="nx">increment</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="ow">void</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="w">  </span><span class="nx">value</span><span class="p">.</span><span class="nx">value</span><span class="o">++</span><span class="p">;</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="p">}</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="o">&lt;</span><span class="err">/script&gt;</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="o">&lt;</span><span class="nx">template</span><span class="o">&gt;</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">  </span><span class="o">&lt;</span><span class="nx">p</span><span class="o">&gt;</span><span class="nx">Value</span><span class="o">:</span><span class="w"> </span><span class="p">{{</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="p">}}</span><span class="o">&lt;</span><span class="err">/p&gt;</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="w">  </span><span class="o">&lt;</span><span class="nx">button</span><span class="w"> </span><span class="kd">@click</span><span class="o">=</span><span class="s2">"increment"</span><span class="o">&gt;+</span><span class="mf">1</span><span class="o">&lt;</span><span class="err">/button&gt;</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="o">&lt;</span><span class="err">/template&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code stap voor stap bekijken:</p>
+<ul>
+  <li>Regel 3: <i><b>[import { ref } from &#x27;vue&#x27;;] </b></i>— <i>[ref] </i>is de functie van <i>[Vue.js], </i>die een reactieve waarde aanmaakt: een rol die vergelijkbaar is met die van een signal aan de <i>[Angular]</i>-kant, of van <i>[useState] </i>aan de <i>[React]</i>-kant;
+  </li>
+  <li>Regel 5: <i><b>[const value = ref(0);] </b></i>— <i>[ref(0)] </i>maakt een reactieve „doos” aan, geïnitialiseerd op 0. In tegenstelling tot <i>[useState]</i>() (<i>[React]</i>), dat een PAAR retourneert (de waarde en een setter), <i>[ref()] </i>retourneert één ENKEL object, waarvan de waarde wordt gelezen en geschreven via de eigenschap <i>[.value]</i>; een mechanisme dat conceptueel meer lijkt op een <i>[signal()] [Angular]</i> (die wordt gelezen met <i>[mySignal()] </i>en geschreven met <i>[mySignal.set(...)]</i>) dan op een <i>[value, setValue]</i>-paar;
+  </li>
+  <li>regel 8: <i><b>[value.value++;] </b></i>— het wijzigen van <i>[.value] </i>werkt de waarde bij EN tekent automatisch alles opnieuw wat ervan afhangt in <i>[&lt;template&gt;]</i> - precies zoals met <i>[mySignal.update(v =&gt; v + 1)] </i>aan de kant van <i>[Angular]</i>; in tegenstelling tot <i>[React] </i>(waar toestandswaarden onveranderlijk zijn), belet hier niets dat <i>[.value]</i> rechtstreeks wordt opgehoogd (++), zonder via een afzonderlijke updatefunctie te gaan;
+  </li>
+  <li>regels 12–13: <i><b>[Value: {{ value }}] </b></i>— <i>[&lt;template&gt;] IS de template</i>, net zoals HTML los staat van <i>[Angular]</i> - in tegenstelling tot <i>[JSX]</i> en <i>[React]</i>, die van JavaScript zijn afgeleid en met de code van de componentfunctie door elkaar staan. De dubbele accolades <i>[{{ }}] </i>voegen daar een expressie in; dezelfde rol als <i>[{{ value() }}] </i>aan de kant van <i>[Angular]</i> (<i>[Vue.js] </i>vereist GEEN haakjes voor de aanroep ([value], niet [value()]): in een <i>[&lt;template&gt;]</i> wordt een <i>[ref] </i>automatisch „uitgepakt”; u hoeft nooit <i>[.value]</i> te schrijven).
+  </li>
+</ul>
+
+<p><span id="letat-local--refreactive-et-les-props" name="letat-local--refreactive-et-les-props" class="odt-bookmark-anchor"></span></p>
+<h2 id="55-de-lokale-toestand-refreactive-en-de-props">5.5. <span style="color: #2e74b5">De lokale toestand: [ref]/[reactive] en de props</span></h2>
+<p>In AngularJS 1.x detecteerde <em>[Angular]</em> dat een gegeven was gewijzigd met een systematische controlelus ($digest), die in de <em>[Angular]</em>-variant van deze cursus is vervangen door signals (signal(), computed()). <em>[React]</em> kiest een andere aanpak: een component voert bij elke toestandswijziging zijn functie volledig opnieuw uit. <em>[Vue.js]</em> kiest een derde, hybride aanpak: net als <em>[Angular]</em> volgt het nauwkeurig welke reactieve waarden een component gebruikt (dankzij de gecompileerde <em>[&lt;template&gt;]</em> en het „proxy”-systeem van [ref]/<em>[reactive]</em>) en werkt het alleen die delen van de DOM bij die er werkelijk van afhangen, zonder ooit de volledige <em>[&lt;script setup&gt;]</em> opnieuw uit te voeren en zonder de kosten van de virtuele DOM die <em>[React]</em> gebruikt om een vergelijkbaar resultaat te bereiken.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i><b>Functie</b></i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i><b>Rol</b></i></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ref(initialValue)
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">maakt een lokale toestand aan met ÉÉN waarde; wordt gelezen/geschreven via <i>[.value] </i>in <i>[&lt;script&gt;] </i>(nooit in <i>[&lt;template&gt;]</i>)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>reactive(initialObject)
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">maakt een lokale toestand aan met MEERDERE eigenschappen (een object); wordt rechtstreeks gelezen/geschreven, ZONDER [.value], eigenschap voor eigenschap</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">computed</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">...)</span>
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">leidt een waarde af uit andere <i>[ref]/[reactive]</i>, die automatisch alleen opnieuw wordt berekend wanneer de afhankelijkheden ervan wijzigen; het directe equivalent van <i>[computed()] </i>aan de <i>[Angular]</i>-kant en van <i>[useMemo]</i>() aan de <i>[React]</i>-kant</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>watch(source, callback)
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">voert <i>[callback] </i>opnieuw uit zodra <i>[source] </i>wijzigt; het equivalent van <i>[useEffect]</i>(..., <i>[dep]</i>) aan de <i>[React]</i>-kant, of van <i>[effect()] </i>aan de <i>[Angular]</i>-kant</div></td></tr></table>
+
+<p>Twee mechanismen vullen <em>[ref]/[reactive]</em> aan zodat een component met zijn ouder kan communiceren; ze komen steeds terug in de <em>[RdvMedecins]</em>-client (volgend hoofdstuk), precies op de plaatsen waar <em>[input()]/[output()]</em> stonden aan de <em>[Angular]</em>-kant, en de props/callback-props aan de <em>[React]</em>-kant:</p>
+<ul>
+  <li>de props (<i>[defineProps&lt;...&gt;()]</i>): een <i>[Vue.js]</i>-component declareert het formaat van zijn invoer met <i>[defineProps]</i>, een speciale functie die door de compiler wordt herkend (er is geen <i>[import]</i> voor nodig); het directe equivalent van [input.required&lt;Doctor[]&gt;()] aan de <i>[Angular]</i>-kant, en van een gedestructureerd props-object aan de <i>[React]</i>-kant;
+  </li>
+  <li>gebeurtenissen (<i>[defineEmits&lt;...&gt;()]</i>): in plaats van een eenvoudige functie die als prop wordt doorgegeven (de keuze van <i>[React]</i>), maakt <i>[Vue.js] </i>expliciet onderscheid tussen de gebeurtenissen die een component uitzendt; de functie <i>[emit(‘eventName’, value)] </i>die defineEmits retourneert, is het directe equivalent van <i>[search.emit(value)] </i>aan de <i>[Angular]</i>-kant (<i>[output&lt;...&gt;()]</i>).
+  </li>
+</ul>
+
+<p><span id="pas-de-modules--chaque-fichier-est-deja-autonome" name="pas-de-modules--chaque-fichier-est-deja-autonome" class="odt-bookmark-anchor"></span></p>
+<h2 id="56-geen-modules-elk-bestand-is-al-zelfstandig">5.6. <span style="color: #2e74b5">Geen modules: elk bestand is al zelfstandig</span></h2>
+<p>Een AngularJS 1.x-applicatie was georganiseerd in modules (angular.module(...)). <em>[Angular]</em> nam dit idee eerst over in een stijvere vorm (de NgModule-bestanden), voordat standalone componenten als standaardmodus werden voorgesteld. Net als <em>[React]</em>, <em>[Vue.js]</em> heeft dit concept nooit nodig gehad: een <em>[.vue]</em>-bestand exporteert zijn component impliciet (de <em>[&lt;script setup&gt;] IS</em> de standaardexport van het bestand, zonder dat het sleutelwoord <em>[export]</em> hoeft te worden opgegeven), en een ander bestand gebruikt het met een eenvoudige <em>[import]</em>, de standaard ECMAScript-modules, zonder extra frameworkspecifieke lagen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="c">&lt;!--</span><span class="w"> </span><span class="nx">Parent</span><span class="p">.</span><span class="nx">vue</span><span class="w"> </span><span class="o">--&gt;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="o">&lt;</span><span class="nx">script</span><span class="w"> </span><span class="nx">setup</span><span class="w"> </span><span class="nx">lang</span><span class="o">=</span><span class="s2">"ts"</span><span class="o">&gt;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="k">import</span><span class="w"> </span><span class="nx">Counter</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./Counter.vue'</span><span class="p">;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="o">&lt;</span><span class="err">/script&gt;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="o">&lt;</span><span class="nx">template</span><span class="o">&gt;</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="w">  </span><span class="o">&lt;</span><span class="nx">div</span><span class="o">&gt;</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">    </span><span class="o">&lt;</span><span class="nx">Counter</span><span class="w"> </span><span class="o">/&gt;</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="w">  </span><span class="o">&lt;</span><span class="err">/div&gt;</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="o">&lt;</span><span class="err">/template&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p>Dit is de stijl die in de hele <em>[RdvMedecins]</em>-client (volgend hoofdstuk) wordt gebruikt: geen *.module.ts-bestanden, geen decorators [imports: [...]] om te onderhouden; een vereenvoudiging die gelijk is aan wat we al bij <em>[React]</em> zagen, vergeleken met AngularJS 1.x en [Angular] met NgModule.</p>
+<p><span id="partager-de-la-logique--les-composables-et-provideinject" name="partager-de-la-logique--les-composables-et-provideinject" class="odt-bookmark-anchor"></span></p>
+<h2 id="57-gedeelde-logica-composables-en-provideinject">5.7. <span style="color: #2e74b5">Gedeelde logica: composables en [provide]/[inject]</span></h2>
+<p>Net als in <em>[NestJS]</em> (Hoofdstuk 2) heeft de <em>[RdvMedecins]</em>-client logica nodig die door meerdere componenten wordt gedeeld: communiceren met de server, de ingelogde gebruiker identificeren en van taal wisselen. <em>[Angular]</em> lost deze behoefte op met injecteerbare services (<em>[@Injectable]</em>({ providedIn: ‘root’ }) + inject(...)); <em>[React]</em> combineert aangepaste hooks met <em>[Context]</em>. <em>[Vue.js]</em> gebruikt een combinatie die lijkt op die van <em>[React]</em>, maar met een eigen vocabulaire en mechanisme:</p>
+<ul>
+  <li>een composable: een functie waarvan de naam volgens afspraak begint met <i>[use] </i>(zoals een <i>[React]</i>-hook), die zelf andere <i>[Vue.js]</i>-functies kan aanroepen (<i>[ref]</i>, [inject]…), kapselt herbruikbare logica in, net als een methode van een service aan de serverzijde <i>[Angular]</i>;
+  </li>
+  <li>het paar <i>[provide]/[inject] </i>deelt een waarde (toestand + functies) met de HELE deelboom van componenten, zonder dat die handmatig, eigenschap voor eigenschap, door elk tussenliggend niveau hoeft te worden doorgegeven; de rol die <i>[providedIn: ‘root’] </i>aan de <i>[Angular]</i>-kant vervult, en <i>[Context] </i>aan de <i>[React]</i>-kant. In tegenstelling tot <i>[React]</i>, dat vereist dat een <i>[Provider]</i>-component visueel GENEST in de boom rond de rootcomponent wordt geplaatst, <i>[Vue.js] </i>levert een waarde met één enkele functieaanroep, <i>[app.provide(key, value)]</i>, op de applicatie-instantie (zie main.ts, volgend hoofdstuk), zonder dat componenten hoeven te worden genest.
+  </li>
+</ul>
+
+<p>Hier is een kort voorbeeld, los van de casus, dat conceptueel gelijkwaardig is aan <em>[MyService]</em> (<em>[Angular]</em>) en <em>[my-context.tsx]</em> (<em>[React]</em>), die al eerder in deze cursus zijn gepresenteerd:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span>
+<span class="normal"><a href="#__codelineno-6-17">17</a></span>
+<span class="normal"><a href="#__codelineno-6-18">18</a></span>
+<span class="normal"><a href="#__codelineno-6-19">19</a></span>
+<span class="normal"><a href="#__codelineno-6-20">20</a></span>
+<span class="normal"><a href="#__codelineno-6-21">21</a></span>
+<span class="normal"><a href="#__codelineno-6-22">22</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c1">// my-composable.ts</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">inject</span><span class="p">,</span><span class="w"> </span><span class="nx">reactive</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">InjectionKey</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'vue'</span><span class="p">;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="kd">interface</span><span class="w"> </span><span class="nx">MyStore</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="w">  </span><span class="nx">greet</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="p">}</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="kd">const</span><span class="w"> </span><span class="nx">MyStoreKey</span><span class="o">:</span><span class="w"> </span><span class="kt">InjectionKey</span><span class="o">&lt;</span><span class="nx">MyStore</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Symbol</span><span class="p">(</span><span class="s1">'MyStore'</span><span class="p">);</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">createMyStore</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nx">MyStore</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">reactive</span><span class="o">&lt;</span><span class="nx">MyStore</span><span class="o">&gt;</span><span class="p">({</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="w">    </span><span class="nx">greet</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">,</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a><span class="w">  </span><span class="p">});</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="p">}</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">useMyStore</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nx">MyStore</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">store</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">inject</span><span class="p">(</span><span class="nx">MyStoreKey</span><span class="p">);</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">store</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19"></a><span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'useMyStore() must be called after app.provide(MyStoreKey, ...)'</span><span class="p">);</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">store</span><span class="p">;</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code stap voor stap bekijken:</p>
+<ul>
+  <li>Regel 8: <i><b>[const MyStoreKey: InjectionKey&lt;MyStore&gt; = Symbol(&#x27;MyStore&#x27;);] </b></i>— de injectiesleutel: een <i>[Symbol] </i>in plaats van een eenvoudige string, om elke onbedoelde botsing met een andere sleutel met dezelfde naam te voorkomen - <i>[InjectionKey&lt;T&gt;] </i>is eenvoudigweg een alias voor <i>[Symbol] </i>aan de typekant, waardoor <i>[inject()] </i>automatisch het type van de geretourneerde waarde kan bepalen;
+  </li>
+  <li>Regel 10: <i><b>[export function createMyStore(): MyStore {] </b></i>— de factory, die slechts ÉÉN KEER wordt aangeroepen (in <i>[main.ts]</i>; zie het volgende hoofdstuk), VÓÓR er enige component bestaat; daarom ontvangt ze eventuele afhankelijkheden als gewone functieparameters, en niet via <i>[inject()]</i>;
+  </li>
+  <li>regel 11: <i><b>[return reactive&lt;MyStore&gt;({] </b></i>— <i>[reactive(...)] </i>verpakt het object in een JavaScript-proxy: elke lezing van een van zijn eigenschappen in een <i>[&lt;template&gt;] </i>registreert automatisch een afhankelijkheid; elke schrijfbewerking tekent alles wat ervan afhangt opnieuw; in tegenstelling tot <i>[ref()]</i> wordt de eigenschap (<i>[store.greet]</i>) rechtstreeks gelezen en geschreven, zonder <i>[.value]</i>;
+  </li>
+  <li>Regels 16–22: <i><b>[export function useMyStore(): MyStore { …] </b></i>— de composable die de componenten aanroepen (<i>[const my = useMyStore();]</i>), net zoals ze <i>[inject(MyService)] </i>van <i>[Angular]</i> zouden hebben aangeroepen, of <i>[useMyContext()] </i>van <i>[React]</i>; de fout die wordt gegenereerd als <i>[inject(MyStoreKey)] </i>retourneert <i>[undefined]</i>, wijst op een vergeten koppeling (de bijbehorende <i>[app.provide(...)] </i>is niet aangeroepen); precies hetzelfde vangnet als aan de <i>[React]</i>-kant (Context is standaard null).
+  </li>
+</ul>
+
+<p><span id="communiquer-avec-le-serveur--fetch" name="communiquer-avec-le-serveur--fetch" class="odt-bookmark-anchor"></span></p>
+<h2 id="58-communiceren-met-de-server-fetch">5.8. <span style="color: #2e74b5">Communiceren met de server: [fetch]</span></h2>
+<p><em>[HttpClient]</em> (<em>[Angular]</em>) was de directe opvolger van de service $http van AngularJS 1.x, die in het oorspronkelijke document werd gebruikt. Net als <em>[React]</em>, <em>[Vue.js]</em> is het slechts een interfaceframework en biedt het in de kern geen HTTP-client: de <em>[RdvMedecins]</em>-client gebruikt rechtstreeks <em>[fetch]</em>, de standaard-API van de browser (beschikbaar zonder extra afhankelijkheden):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span>
+<span class="normal"><a href="#__codelineno-7-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">httpResponse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'http://localhost:8080/hello'</span><span class="p">);</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">httpResponse</span><span class="p">.</span><span class="nx">json</span><span class="p">())</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">message</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">};</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Een belangrijk verschil met $http en <em>[HttpClient]</em>: <em>[fetch]</em> retourneert rechtstreeks een Promise (het standaard asynchrone mechanisme van JavaScript), geen Observable: geen RxJS-bibliotheek, geen <em>[.subscribe]</em>({ next, error }), geen <em>[.pipe(map(...))]</em>. Het kan worden gebruikt met <em>[.then(...)]</em> of, voor een betere leesbaarheid, met async/await (zoals hierboven getoond). Een netwerkfout of een foutrespons wordt dan afgehandeld met een eenvoudig try/catch-blok, in plaats van met de foutvertakking van een RxJS-subscription; precies zoals aan de <em>[React]</em>-kant.</p>
+<p>De composable <em>[useAppointmentService()]</em> van de <em>[RdvMedecins]</em>-client (volgend hoofdstuk) kapselt deze <em>[fetch]</em>-aanroep altijd in, gevolgd door <em>[.json()]</em>, om een specifieke reden die op dat punt wordt uitgelegd (de <em>[ServerResponse]&lt;T&gt;</em>-wrapper die alle serverresponsen gemeen hebben).</p>
+<p><span id="le-rendu-conditionnel-et-les-listes--v-ifv-else-et-v-for" name="le-rendu-conditionnel-et-les-listes--v-ifv-else-et-v-for" class="odt-bookmark-anchor"></span></p>
+<h2 id="59-voorwaardelijke-weergave-en-lijsten-v-ifv-else-en-v-for">5.9. <span style="color: #2e74b5">Voorwaardelijke weergave en lijsten: [v-if]/[v-else] en [v-for]</span></h2>
+<p>AngularJS 1.x gebruikte structurele directives (ng-if, ng-repeat) om een element voorwaardelijk weer te geven of een templateblok te herhalen voor elk element van een lijst. De <em>[Angular]</em>-variant van deze cursus gebruikt de ingebouwde syntaxis <em>[@if]/[@for]</em>; de <em>[React]</em>-client drukt hetzelfde uit met de ternaire operator en <em>[.map(...)]</em>, in zuiver JavaScript. <em>[Vue.js]</em> staat op dit specifieke punt dichter bij <em>[Angular]</em>: de <em>[&lt;template&gt;]</em> heeft een eigen „taal” van directives, qua geest zeer vergelijkbaar met die van AngularJS 1.x (ng-if wordt <em>[v-if]</em>, ng-repeat wordt <em>[v-for]</em>):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span>
+<span class="normal"><a href="#__codelineno-8-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="p">&lt;</span><span class="nt">p</span> <span class="na">v-if</span><span class="o">=</span><span class="s">"loggedInUser"</span><span class="p">&gt;</span>Welcome!<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="p">&lt;</span><span class="nt">p</span> <span class="na">v-else</span><span class="p">&gt;</span>Please log in.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>  <span class="p">&lt;</span><span class="nt">li</span> <span class="na">v-for</span><span class="o">=</span><span class="s">"item in itemList"</span> <span class="na">:key</span><span class="o">=</span><span class="s">"item.id"</span><span class="p">&gt;</span>{{ item.name }}<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code stap voor stap bekijken:</p>
+<ul>
+  <li>regels 1–2: <i><b>[v-if=&quot;loggedInUser&quot; … v-else …] </b></i>— <i>[v-if]/[v-else] </i>vervangen <i>[@if]/[@else]</i> (<i>[Angular]</i>) en ng-if (AngularJS 1.x): alleen de tak waarvan de voorwaarde waar is, wordt in de DOM GEMONTEERD; precies hetzelfde gedrag als de ternaire operator <i>[React] </i>({ condition ? ... : ... }), maar uitgedrukt als een HTML-attribuut in plaats van als een JavaScript-expressie die is genest in <i>[JSX]</i>;
+  </li>
+  <li>Regel 5: <i><b>[v-for=&quot;item in itemList&quot; :key=&quot;item.id&quot;]</b></i> — <i>[v-for] </i>vervangt <i>[@for] </i>(<i>[Angular]</i>) en ng-repeat (AngularJS 1.x) en dient precies hetzelfde doel als <i>[.map(...)] </i>aan de <i>[React]</i>-kant: het herhaalt het element voor elk item in de array. <i>[:key]</i> (verplicht, net als <i>[key={item.id}] </i>in <i>[React] </i>en track in <i>[Angular]</i>) vertelt <i>[Vue.js] </i>hoe het een element dat al is weergegeven kan herkennen wanneer het de lijst opnieuw tekent.
+  </li>
+</ul>
+
+<p><span id="recapitulatif--correspondances-angular---react---vuejs" name="recapitulatif--correspondances-angular---react---vuejs" class="odt-bookmark-anchor"></span></p>
+<h2 id="510-samenvatting-overzicht-angular-react-vuejs">5.10. <span style="color: #2e74b5">Samenvatting: overzicht [Angular] -&gt; [React] -&gt; [Vue.js]</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>[Angular]/[React] </i><i><b>(eerdere versies van deze cursus)</b></i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>[Vue.js] </i><i><b>(2026)</b></i></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Standalone components ([@Component]) / functional components ([React])
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Single-file components (<i>[.vue]</i>)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Signals (signal(), input(), output(), computed()) / [useState](), props, [useMemo]() ([React])
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>[ref]</i>()<i>/[reactive]</i>(), <i>[defineProps]/[defineEmits]</i>, <i>[computed]</i>()</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>effect() / [useEffect]() ([React])
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>[watch]</i>()</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Separate template (.html) + decorator (.ts) / embedded [JSX] (.tsx) ([React])
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>[&lt;template&gt;] </i>+ <i>[&lt;script setup&gt;] </i>gecombineerd in hetzelfde bestand <i>[.vue]</i></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>[@if], [@for] / ternary operator, .map() ([React])
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>[v-if]/[v-else]</i>, <i>[v-for]</i></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Injectable services ([@Injectable]) + inject() / custom hooks + [Context] ([React])
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Composables + <i>[provide]/[inject]</i></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>[HttpClient] (RxJS Observables) / [fetch] (Promises) ([React])
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>[fetch] </i>(native Promises, zoals <i>[React]</i>)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>[@angular/router] (empty routing table) / No router ([React])
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Geen router (dezelfde conclusie, een stap verder doorgevoerd)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>Angular CLI / [@angular/build] / [Vite] ([React])
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>[Vite] </i>(met <i>[@vitejs/plugin-vue] </i>in plaats van <i>[@vitejs/plugin-react]</i>)</div></td></tr></table>
+
+<p>Deze concepten volstaan om in het volgende hoofdstuk aan de <em>[RdvMedecins]</em>-client te beginnen: elk nieuw gebruik wordt daar echter opnieuw uitgelegd, naarmate de code vordert, precies op het punt waar het voorkomt.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze tutorial, geschreven door de AI <strong>Claude</strong> van Anthropic en nagelezen door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
